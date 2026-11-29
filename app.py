@@ -50,8 +50,10 @@ M = get_models(full)
 
 # ------------------------------------------------------------------ sidebar
 import os
-if os.path.exists("assets/logo.png"):          # drop your own logo file here: assets/logo.png
-    st.sidebar.image("assets/logo.png", width=170)
+for _p in ("logo.png", "assets/logo.png"):      # put your own logo file next to app.py
+    if os.path.exists(_p):
+        st.sidebar.image(_p, width=170)
+        break
 st.sidebar.title("📊 Facebook-ads-assignment")
 st.sidebar.caption("Click-through analysis & prediction")
 page = st.sidebar.radio("Navigate", [
