@@ -52,7 +52,7 @@ M = get_models(full)
 import os
 for _p in ("logo.png", "assets/logo.png"):      # put your own logo file next to app.py
     if os.path.exists(_p):
-        st.sidebar.image(_p, width=170)
+        st.sidebar.image(_p, width=110)
         break
 st.sidebar.title("📊 Facebook-ads-assignment")
 st.sidebar.caption("Click-through analysis & prediction")
