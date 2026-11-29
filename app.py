@@ -10,14 +10,15 @@ from plotly.subplots import make_subplots
 import core
 from core import TIME, SAL, TARGET, BASE_FEATURES
 
-st.set_page_config(page_title="Facebook Ads | Click Analysis", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Facebook-ads-assignment", page_icon="📊", layout="wide")
 
 BLUE, GREY, RED, GREEN = "#1877F2", "#9AA0A6", "#E4572E", "#2E9E6B"
 CMAP = {"No": "#C5CAD3", "Yes": BLUE}
 st.markdown("""
 <style>
 .block-container {padding-top: 2rem; max-width: 1250px;}
-[data-testid="stMetric"] {background:#F0F2F5; padding:14px 16px; border-radius:10px;}
+[data-testid="stMetric"] {background:#E7F3FF; border-left:4px solid #1877F2; padding:14px 16px; border-radius:10px;}
+[data-testid="stMetricLabel"] {color:#1877F2;}
 .callout {border-left:4px solid #1877F2; background:#F0F6FF; padding:12px 16px; border-radius:6px; margin:8px 0 16px 0;}
 .warn {border-left:4px solid #E4572E; background:#FFF4F0; padding:12px 16px; border-radius:6px; margin:8px 0 16px 0;}
 </style>""", unsafe_allow_html=True)
@@ -48,7 +49,10 @@ full = get_data()
 M = get_models(full)
 
 # ------------------------------------------------------------------ sidebar
-st.sidebar.title("📊 Facebook Ads")
+import os
+if os.path.exists("assets/logo.png"):          # drop your own logo file here: assets/logo.png
+    st.sidebar.image("assets/logo.png", width=170)
+st.sidebar.title("📊 Facebook-ads-assignment")
 st.sidebar.caption("Click-through analysis & prediction")
 page = st.sidebar.radio("Navigate", [
     "1 · Executive Summary", "2 · Data Quality", "3 · Distributions", "4 · Relationships",
