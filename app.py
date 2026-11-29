@@ -18,9 +18,11 @@ st.markdown("""
 <style>
 .block-container {padding-top: 2rem; max-width: 1250px;}
 [data-testid="stMetric"] {background:#E7F3FF; border-left:4px solid #1877F2; padding:14px 16px; border-radius:10px;}
-[data-testid="stMetricLabel"] {color:#1877F2;}
-.callout {border-left:4px solid #1877F2; background:#F0F6FF; padding:12px 16px; border-radius:6px; margin:8px 0 16px 0;}
-.warn {border-left:4px solid #E4572E; background:#FFF4F0; padding:12px 16px; border-radius:6px; margin:8px 0 16px 0;}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {color:#1877F2 !important;}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {color:#1C1E21 !important;}
+[data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * {color:#1C1E21 !important;}
+.callout {color:#1C1E21; border-left:4px solid #1877F2; background:#F0F6FF; padding:12px 16px; border-radius:6px; margin:8px 0 16px 0;}
+.warn {color:#1C1E21; border-left:4px solid #E4572E; background:#FFF4F0; padding:12px 16px; border-radius:6px; margin:8px 0 16px 0;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -29,7 +31,7 @@ def callout(text, kind="callout"):
 
 
 def style(fig, h=420):
-    fig.update_layout(template="plotly_white", height=h, margin=dict(l=10, r=10, t=50, b=10),
+    fig.update_layout(height=h, margin=dict(l=10, r=10, t=50, b=10),
                       legend=dict(orientation="h", y=-0.2))
     return fig
 
@@ -92,7 +94,7 @@ if page.startswith("1"):
 2. **The classes are balanced** ({full[TARGET].mean():.1%} clicked), so accuracy is a fair metric and no resampling is needed.
 3. **Geography and e-mail domain carry no signal.** Continent (χ² p = {cont_p:.2f}) and e-mail TLD show no association with clicking,
    and adding them to the model does not improve ROC-AUC (see *Models → ablation*).
-4. **A simple model wins.** {best['Model']} reaches **{best['accuracy']:.1%} accuracy / {best['roc_auc']:.3f} ROC-AUC** in 5×5 repeated cross-validation —
+4. **A simple model wins.** {best['Model']} reaches **{best['accuracy']:.1%} accuracy / {best['roc_auc']:.3f} ROC-AUC** in 3×5 repeated cross-validation —
    more complex models (Random Forest, Gradient Boosting, SVM) are statistically no better.
 5. **Both variables are needed.** Each alone gives ROC-AUC ≈ 0.89; together 0.96. Users high on *both* time and salary click **95%** of the time and generate **66%** of all clicks; users high on only one convert at ≈ 49%; low on both, ≈ 6%.
 """)
@@ -292,7 +294,7 @@ elif page.startswith("6"):
 elif page.startswith("7"):
     st.title("Modelling")
     cmp_ = M["comparison"]; H = M["holdout"]
-    st.markdown("**Protocol:** features = Time & Salary (standardised inside a pipeline → no leakage). Models compared with **5×5 repeated stratified cross-validation** (25 fits each), "
+    st.markdown("**Protocol:** features = Time & Salary (standardised inside a pipeline → no leakage). Models compared with **3×5 repeated stratified cross-validation** (15 fits each), "
                 f"ranked by ROC-AUC. Final model = **{M['best_name']}**, additionally scored on a 25% stratified hold-out set (n = {H['n_test']}).")
 
     st.subheader("Model comparison (cross-validated)")

@@ -139,14 +139,14 @@ def run_modelling(df: pd.DataFrame) -> dict:
     """Train/evaluate everything once; the app caches this result."""
     y = df[TARGET].values
     out = {}
-    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=SEED)
+    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
     scoring = {"accuracy": "accuracy", "precision": "precision", "recall": "recall", "f1": "f1", "roc_auc": "roc_auc"}
 
     # 1) Compare the 7 models on the 2 real features (repeated stratified CV = more reliable than one split)
     X = df[BASE_FEATURES]
     rows = []
     for name, m in mk_models().items():
-        r = cross_validate(m, X, y, cv=cv, scoring=scoring, n_jobs=-1)
+        r = cross_validate(m, X, y, cv=cv, scoring=scoring, n_jobs=1)
         row = {"Model": name}
         for k in scoring:
             row[k] = r[f"test_{k}"].mean(); row[k + "_std"] = r[f"test_{k}"].std()
@@ -162,7 +162,7 @@ def run_modelling(df: pd.DataFrame) -> dict:
             "+ Continent (one-hot)": pd.concat([X, pd.get_dummies(df["Continent"], dtype=float)], axis=1),
             "+ Email TLD (one-hot)": pd.concat([X, pd.get_dummies(df["Email TLD"], dtype=float)], axis=1)}
     for name, Xs in sets.items():
-        r = cross_validate(lr, Xs, y, cv=cv, scoring=scoring, n_jobs=-1)
+        r = cross_validate(lr, Xs, y, cv=cv, scoring=scoring, n_jobs=1)
         abl.append({"Feature set": name, "n features": Xs.shape[1], "Accuracy": r["test_accuracy"].mean(),
                     "ROC-AUC": r["test_roc_auc"].mean(), "ROC-AUC std": r["test_roc_auc"].std()})
     out["ablation"] = pd.DataFrame(abl)
@@ -201,7 +201,7 @@ def run_modelling(df: pd.DataFrame) -> dict:
 
     # 6) Learning curve (is more data going to help?)
     sizes, trs, tes = learning_curve(clone(mk_models()[best_name]), X, y, cv=skf,
-                                     train_sizes=np.linspace(.15, 1, 8), scoring="roc_auc", n_jobs=-1)
+                                     train_sizes=np.linspace(.15, 1, 8), scoring="roc_auc", n_jobs=1)
     out["learning"] = pd.DataFrame({"Train size": sizes, "Train": trs.mean(1), "CV": tes.mean(1), "CV std": tes.std(1)})
 
     # 7) Calibration (reliability) table from out-of-fold probabilities
